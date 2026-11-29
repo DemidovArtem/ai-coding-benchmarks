@@ -1350,9 +1350,9 @@
     },
     "scikit_five_method_v2": {
       "title": "Scikit-learn v2: five methods, 2\u00d76",
-      "status": "ready",
-      "label": "5/60 collected; M11 restore verified on pinned runtime",
-      "summary": "The first recovery fixed tag fetch, then exposed a checkout collision with image files. The next restore passed on the actual pinned image for all five checkpoints in offline containers. Both baseline failures and the interrupted Caveman preparation are retained with zero model turns.",
+      "status": "running",
+      "label": "5/60 collected; M11 recovery queue active",
+      "summary": "The queue resumed after offline source restore checks on the pinned runtime. The original pre-model failures remain in the register. M12.1 acquisition requires both completed M11 and separate approval.",
       "protocol": "reports/scikit_v2_protocol.md",
       "completed_steps": 5,
       "target_steps": 60
@@ -1383,7 +1383,7 @@
   "long_term_goal": {
     "authorized_on": "2026-11-28",
     "roadmap": "docs/ROADMAP.md",
-    "status": "m11_recovery_ready",
+    "status": "m11_recovery_running",
     "scikit_target_steps": 60,
     "scikit_collected_steps": 5,
     "scikit_remaining_steps": 55,
