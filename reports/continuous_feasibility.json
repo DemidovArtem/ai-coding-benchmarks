@@ -1029,20 +1029,20 @@
       "total_steps": 6,
       "cohort": "scikit-five-method-v2",
       "active_step": null,
-      "last_step": "scikit_v2_baseline_r01_s02",
+      "last_step": "scikit_v2_baseline_r01_s02_recovery01",
       "failure_category": "scikit_step_failure"
     },
     {
       "trial_id": "scikit_v2_caveman_r01",
       "variant": "caveman",
       "repetition": 1,
-      "state": "ready_next_step",
+      "state": "failed",
       "completed_steps": 1,
       "total_steps": 6,
       "cohort": "scikit-five-method-v2",
       "active_step": null,
-      "last_step": "scikit_v2_caveman_r01_s01",
-      "failure_category": null
+      "last_step": "scikit_v2_caveman_r01_s02",
+      "failure_category": "operator_stopped_before_model"
     },
     {
       "trial_id": "scikit_v2_ponytail_r01",
@@ -1350,9 +1350,9 @@
     },
     "scikit_five_method_v2": {
       "title": "Scikit-learn v2: five methods, 2\u00d76",
-      "status": "running",
-      "label": "5/60 collected; baseline M11 recovery launched",
-      "summary": "The serial M11 queue is active. The baseline recovery uses its M06 checkpoint and keeps the pre-model failure separately. No additional steps have finished.",
+      "status": "ready",
+      "label": "5/60 collected; M11 restore verified on pinned runtime",
+      "summary": "The first recovery fixed tag fetch, then exposed a checkout collision with image files. The next restore passed on the actual pinned image for all five checkpoints in offline containers. Both baseline failures and the interrupted Caveman preparation are retained with zero model turns.",
       "protocol": "reports/scikit_v2_protocol.md",
       "completed_steps": 5,
       "target_steps": 60
@@ -1383,7 +1383,7 @@
   "long_term_goal": {
     "authorized_on": "2026-11-28",
     "roadmap": "docs/ROADMAP.md",
-    "status": "m11_recovery_running",
+    "status": "m11_recovery_ready",
     "scikit_target_steps": 60,
     "scikit_collected_steps": 5,
     "scikit_remaining_steps": 55,
@@ -1422,7 +1422,13 @@
     "m11_acquisition": "reports/scikit_v2_m11_image_acquisition.json",
     "m11_continuation_preflight": "reports/scikit_v2_m11_continuation_preflight.json",
     "pause_record": "reports/experiment_pause.json",
-    "m11_recovery_preflight": "reports/scikit_v2_m11_recovery_preflight.json"
+    "m11_recovery_preflight": "reports/scikit_v2_m11_recovery02_preflight.json",
+    "next_download_approval": {
+      "milestone": "M12.1",
+      "state": "requested",
+      "budget": "reports/scikit_v2_m121_image_budget.json",
+      "gate": "All five M11 results and explicit approval required before download."
+    }
   },
   "user_pause": {
     "active": false,

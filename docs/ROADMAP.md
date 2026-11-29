@@ -19,9 +19,10 @@ The maintainer explicitly ended the pause and reactivated the existing
 heartbeat. The cohort resumes at 5/60 measured steps. The first baseline M11
 attempt stopped before inference and remains in the register. Its recovery uses
 the original M06 source and session. The Git restore fix was checked against
-all five retained M06 source bundles without invoking a model.
+all five retained M06 source bundles on the pinned runtime without a network
+connection or model invocation.
 [Pause record](../reports/experiment_pause.json) ·
-[M11 recovery preflight](../reports/scikit_v2_m11_recovery_preflight.json).
+[M11 recovery preflight](../reports/scikit_v2_m11_recovery02_preflight.json).
 
 ## Deliverables and order
 

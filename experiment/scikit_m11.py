@@ -1,8 +1,6 @@
 """M11-only host dispatch: frozen runner, explicit recovered parent, byte-exact private evidence."""
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from unittest.mock import patch
-import shutil
 import hashlib, json, os, sqlite3, subprocess, sys
 from datetime import datetime, timezone
 from experiment import scikit_run as run
@@ -50,14 +48,17 @@ def preserve_private(root,secrets):
    data=path.read_bytes();assert not any(value in data for value in needles), 'Credential in private evidence; retain container for review'
 original_restore_source = run.restore_source
 original_trial_id = run.trial_id
-failed_id = 'scikit_v2_baseline_r01_s02'
-recovery_id = failed_id + '_recovery01'
-retained_container = 'm11-scikit_v2_baseline_r01-runner'
-preserved_container = retained_container + '-failed-s02'
+recovery_attempts = {
+    'scikit_v2_baseline_r01_s02': 'scikit_v2_baseline_r01_s02_recovery02',
+    'scikit_v2_caveman_r01_s02': 'scikit_v2_caveman_r01_s02_recovery01',
+}
+historical_failures = ('scikit_v2_baseline_r01_s02', 'scikit_v2_baseline_r01_s02_recovery01',
+                       'scikit_v2_caveman_r01_s02')
+container_suffix = {'baseline': '-failed-s02-recovery01', 'caveman': '-interrupted-s02'}
 
 def recovery_trial_id(variant, repetition, step, config=None):
     name = original_trial_id(variant, repetition, step, config)
-    return recovery_id if name == failed_id else name
+    return recovery_attempts.get(name, name)
 
 def restore_source(setup, config, parent):
     git = setup.docker_exec_git
@@ -66,6 +67,9 @@ def restore_source(setup, config, parent):
         if args == ('init', '-q'):
             # Keep HEAD on a name absent from both bundles during fetch.
             args += ('--initial-branch=experiment-restore',)
+        if args[:3] == ('checkout', '-B', 'main'):
+            # The disposable image already has untracked source before checkout.
+            args = ('checkout', '--force', *args[1:])
         result = git(*args)
         result.check_returncode()
         return result
@@ -74,36 +78,38 @@ def restore_source(setup, config, parent):
         return original_restore_source(setup, config, parent)
 
 def prove_source_restore(parent):
-    with TemporaryDirectory(prefix='scikit-m11-git-') as directory:
-        root = Path(directory)
-        checkout = root / 'checkout'
-        checkout.mkdir()
-        (checkout / 'future-file').touch()
+    image = config['benchmark']['skill_runtime_image_id']
+    container = subprocess.check_output(
+        ['docker', 'run', '--rm', '-d', '--pull=never', '--network=none',
+         '--entrypoint', 'sleep', image, '180'], text=True).strip()
 
-        class LocalSetup:
-            container_name = 'local-git-fixture'
+    class OfflineSetup:
+        container_name = container
 
-            def docker_exec(self, args, *, user):
-                assert (args, user) == (['rm', '-rf', '/testbed/.git'], 'root')
-                shutil.rmtree(checkout / '.git', ignore_errors=True)
+        def docker_exec(self, args, *, user):
+            return subprocess.run(['docker', 'exec', '--user', user, '-w', '/testbed', container, *args],
+                                  capture_output=True, text=True, check=True)
 
-            def docker_exec_git(self, *args):
-                args = [str(root / Path(arg).name) if arg.startswith('/tmp/scikit-') else arg for arg in args]
-                return subprocess.run(['git', '-C', str(checkout), *args], capture_output=True, text=True)
+        def docker_exec_git(self, *args):
+            return subprocess.run(['docker', 'exec', '-w', '/testbed', container, 'git',
+                                   '-c', 'safe.directory=/testbed', *args], capture_output=True, text=True)
 
-        setup = LocalSetup()
-        with patch.object(run, 'copy_to', lambda _, source, target: shutil.copyfile(source, root / Path(target).name)):
-            commit = restore_source(setup, config, parent)
+    try:
+        setup = OfflineSetup()
+        setup.docker_exec(['test', '-f', '/testbed/.binder/postBuild'], user='root')
         expected = parent['ending_commit']
-        assert commit == expected
+        assert restore_source(setup, config, parent) == expected
         for ref in ('HEAD', 'refs/tags/agent-impl-M06'):
             result = setup.docker_exec_git('rev-parse', '--verify', ref + '^{commit}')
             result.check_returncode()
             assert result.stdout.strip() == expected
         status = setup.docker_exec_git('status', '--porcelain')
         status.check_returncode()
-        assert not status.stdout and not (checkout / 'future-file').exists()
-        return {'parent_trial': parent['trial_id'], 'head_and_m06_tag': expected, 'clean_worktree': True}
+        assert not status.stdout
+        return {'parent_trial': parent['trial_id'], 'head_and_m06_tag': expected,
+                'clean_worktree': True, 'image_id': image, 'network': 'none'}
+    finally:
+        subprocess.run(['docker', 'stop', container], check=True, capture_output=True)
 
 def publish(record):
  record['execution_amendment']={'host_adapter_sha256':digest(__file__),
@@ -111,10 +117,11 @@ def publish(record):
   'parent_selection':'Use the approved successful Serena M06 recovery; preserve original failed report.',
   'native_preservation':'Private native bytes checked for exact credentials and preserved; curated public records redacted.',
   'frozen_runner_and_conditions_unchanged':True}
- if record['trial_id'] == recovery_id:
-  record['recovery_of'] = failed_id
+ preceding = next((name for name, attempt in recovery_attempts.items() if attempt == record['trial_id']), None)
+ if preceding:
+  record['recovery_of'] = preceding
   record['execution_amendment']['failure_before_model'] = True
- record['execution_amendment']['source_restore'] = 'Initialize Git on an unused branch, then check each Git command. Same source bundles and tags.'
+ record['execution_amendment']['source_restore'] = 'Initialize Git on an unused branch, force checkout in the disposable image, and check each Git command. Same source bundles and tags.'
  if record['trial_state']=='finished' and not record['collection_errors']:
   try:record['checkpoint_verification']=verify_checkpoint(record)
   except Exception as error:
@@ -136,14 +143,16 @@ proof={'cohort':config['experiment_id'],'milestone':'M11','adapter_sha256':diges
  'original_failure_sha256':digest(ROOT/'reports/scikit_v2_serena_r01_s01.json'),
  'scope':'M11 r01 only; stop before later graders; no changes to task, model, native messages, evaluator or quarantine.'}
 assert len({r['session_id'] for r in proof['parent_checkpoints']})==5
-failed_path = ROOT / 'reports' / (failed_id + '.json')
-failed = original_load(failed_path)
-assert failed['trial_state'] == 'failed' and failed['usage']['executor']['turns'] == 0
-assert failed['continuous']['executor_session_id'] == parents[0]['continuous']['executor_session_id']
-assert not (Path(failed['artifacts_path']) / 'quota_before_model.json').exists()
-proof['failed_baseline_sha256'] = digest(failed_path)
-proof['baseline_recovery_trial'] = recovery_id
-proof_path = ROOT / 'reports/scikit_v2_m11_recovery_preflight.json'
+failed_paths = [ROOT / 'reports' / (name + '.json') for name in historical_failures]
+for path in failed_paths:
+    failed = original_load(path)
+    parent = next(record for record in parents if record['variant'] == failed['variant'])
+    assert failed['trial_state'] == 'failed' and failed['usage']['executor']['turns'] == 0
+    assert failed['continuous']['executor_session_id'] == parent['continuous']['executor_session_id']
+    assert not (Path(failed['artifacts_path']) / 'quota_before_model.json').exists()
+proof['pre_model_failure_sha256'] = {path.name: digest(path) for path in failed_paths}
+proof['recovery_attempts'] = recovery_attempts
+proof_path = ROOT / 'reports/scikit_v2_m11_recovery02_preflight.json'
 if '--preflight' in sys.argv:
     proof['restored_sources'] = [prove_source_restore(parent) for parent in parents]
     save(proof_path, proof)
@@ -162,14 +171,20 @@ for variant in config['variants']:
         verify_checkpoint(original_load(report_path))
         continue
     assert not (ROOT / 'results/trials' / name).exists(), 'Uncollected attempt needs inspection'
-    if name == recovery_id:
+    if variant in container_suffix:
+        retained = f'm11-scikit_v2_{variant}_r01-runner'
+        preserved = retained + container_suffix[variant]
         current = subprocess.run(
-            ['docker', 'inspect', '--format', '{{.State.Status}} {{.Image}}', retained_container],
+            ['docker', 'inspect', '--format', '{{.State.Status}} {{.Image}}', retained],
             capture_output=True, text=True)
         if current.returncode == 0:
-            assert current.stdout.strip() == 'exited ' + config['benchmark']['skill_runtime_image_id']
-            subprocess.run(['docker', 'rename', retained_container, preserved_container], check=True)
-        subprocess.run(['docker', 'inspect', preserved_container, '--format', '{{.Id}}'], check=True)
+            state, image = current.stdout.split()
+            assert state in ('running', 'exited') and image == config['benchmark']['skill_runtime_image_id']
+            if state == 'running':
+                assert not active_model_processes(retained)
+                subprocess.run(['docker', 'stop', retained], check=True)
+            subprocess.run(['docker', 'rename', retained, preserved], check=True)
+        subprocess.run(['docker', 'inspect', preserved, '--format', '{{.Id}}'], check=True)
     print('Dispatch', variant, 'r01 M11', flush=True)
     try:
         run.run_one(config, variant, 1, 2)
@@ -180,7 +195,7 @@ for variant in config['variants']:
         print('Attempt retained:', name, flush=True)
     else:
         print('Collected', name, flush=True)
-    assert digest(failed_path) == proof['failed_baseline_sha256']
+    assert {path.name: digest(path) for path in failed_paths} == proof['pre_model_failure_sha256']
     assert digest(ROOT / 'reports/scikit_v2_serena_r01_s01.json') == proof['original_failure_sha256']
 if failures:
     raise RuntimeError('Resolve current-task attempts before advancing: ' + ', '.join(failures))

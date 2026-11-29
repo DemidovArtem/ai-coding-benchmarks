@@ -1,0 +1,169 @@
+{
+  "cohort": "scikit-five-method-v2",
+  "milestone": "M12.1",
+  "title": "Infrastructure Foundation Phase 1",
+  "observed_at": "2026-11-29T22:18:58.382283+00:00",
+  "digest_ref": "hyd2apse/swe-milestone__scikit-learn_scikit-learn_1.5.2_1.6.0__m12.1@sha256:587b84333334ce59695467175b20978bb8f94c9a6784606a38ce19c0db98173a",
+  "local_alias": "swe-milestone/scikit-learn_scikit-learn_1.5.2_1.6.0__m12.1:v1.0.2",
+  "source_manifest": "reports/second_repository_preflight.json",
+  "full_compressed_layer_bytes": 4928502920,
+  "new_unique_compressed_layer_bytes": 2954828872,
+  "new_layers": [
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 244,
+      "digest": "sha256:fd303dc629f452428cd647b171afe742643912b20296dcbb90924eaf544609e1"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 1112,
+      "digest": "sha256:33d24ae54cc943bc22054d897a698789e7bea3fccab1c83b9adff799970cc64f"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 127,
+      "digest": "sha256:b49b90e6909c95a7d0d98663f20231ad40428b5b426bfad2c2c77c7c7be132a2"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 1388412439,
+      "digest": "sha256:02bf90d1bd0b9917f94bb16f062792a4445f9b6586b5ab073619f069885e654c"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 2756826,
+      "digest": "sha256:b6bf5e9f633381be1a711ded81db7cf9e322be8bf74cc3610be4c2b150da806a"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 499,
+      "digest": "sha256:2cd26e7e50fd8e094731a874bc7843a06822aa2934a5380d49a1d062dc38a55b"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 1571,
+      "digest": "sha256:9c4d4a43a1ad1250e49906ca02f5835f53150cf69c864b6ac6a09a6225750ee7"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 17363,
+      "digest": "sha256:57a2ab98ac145c9152eb4c0a76fad2ee764a0c99fdcd0d5b2cb1ac091d36e0ff"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 12721,
+      "digest": "sha256:e574155b4dfe7a453fc059d452dd8b050a5b504f632d62d43e907b6173b44040"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 36495,
+      "digest": "sha256:d07604ae7c70a01960ff7262f53cfdc614e1c36870e69ae4a91f57ec4c64f1f6"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 11337,
+      "digest": "sha256:1fa03906faf753e7dad950f57a9ea85a2ed29241351d65d4a73122a9825cb0d7"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 22693,
+      "digest": "sha256:612c865d3829be48aaf033eb4c262ab11a54a71046f3766819e898a5e92766a0"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 36605,
+      "digest": "sha256:5bb43314627dc99681dc1ffa87ead4c7e5fb1238de42ad4514b0e9a230028426"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 11396,
+      "digest": "sha256:6f64b5abc0d0e58fe6bc1d42ecb248df6db12bc3be044867de5db03aac6e7d19"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 1320490773,
+      "digest": "sha256:9856bd0ba8e5fb34c6732372dc46531045ef1f72b220919aac12b943475454ba"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 30604677,
+      "digest": "sha256:baa73595c6354bb6afe587a9ac33cc623a100858ec8f19a6967ba580ca22cd3a"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 1280512,
+      "digest": "sha256:e00b60ad2212af927b8f7dea37ff6f5115f2fe7127296bb34a006599b1cd714e"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 501,
+      "digest": "sha256:6b479a1c346f461efa4e515fa09112cdf58679adf2b84d9afc18817a63a37846"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 1576,
+      "digest": "sha256:b2e939e53c59bdd9ab5170e8f0b366a7bf8e932c0a9fbae2442e74b22257e8ca"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 17450,
+      "digest": "sha256:c0b755f19780ef5e5bb82552e7df3db887244bb4a0638156d05bccc2a0e4e2b0"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 12715,
+      "digest": "sha256:84a5cb2b629e6a7c5baac72e7110de96b00f68590d4910f38704846464bc6303"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 36106,
+      "digest": "sha256:d69fd4f9532fe8133076c311fe0ffc99f17c9201eed42caa926d8f6a605a0ffc"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 11937,
+      "digest": "sha256:fceda8da4e6514284af69d9f055a71a8b6db5f4aba6483440bf1ec289f35f8de"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 22766,
+      "digest": "sha256:57fd5fdb9c928419b820f18e33aed555c764357a85ba29abedad28128002fa40"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 36214,
+      "digest": "sha256:e9b0a68a2cfc8e9ae7e335c5e86434ebec22ae41bba7e77754ed09803a936279"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 11992,
+      "digest": "sha256:ec5f6421eaa787a1a63cdd28256407a9f638962724f874daaa61acfe19e3140b"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 180374945,
+      "digest": "sha256:7ba57b2d9f3aeeaa1a84675019840d068a43e804411feae99ddb88047242fdfe"
+    },
+    {
+      "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+      "size": 30605280,
+      "digest": "sha256:174524b34654f348568b1763141cf0ea2b805d515024f8351d310110f389ce93"
+    }
+  ],
+  "verified_cached_images": {
+    "base-offline": "hyd2apse/swe-milestone__scikit-learn_scikit-learn_1.5.2_1.6.0__base-offline@sha256:2b77ce7d7030461e3e7ca67e47d910d7fa0e6784c7520c62f183ebcde837bd0a",
+    "M06": "hyd2apse/swe-milestone__scikit-learn_scikit-learn_1.5.2_1.6.0__m06@sha256:5c3349cede1dee4f18f916958c6da21648a34ed0e400ad583f0b5b6e6097186a",
+    "M11": "hyd2apse/swe-milestone__scikit-learn_scikit-learn_1.5.2_1.6.0__m11@sha256:656473750f77656ad9d9adaa173444e6ac698bbe16ae02704d5dc106d3e1cd46"
+  },
+  "docker_free_bytes": 27103838208,
+  "workspace_free_bytes": 67713048576,
+  "required_docker_reserve_bytes": 12000000000,
+  "required_workspace_reserve_bytes": 1000000000,
+  "pull_peak_planning_estimate_bytes": 11819315488,
+  "planning_headroom_after_peak_and_reserve_bytes": 3284522720,
+  "planning_estimate_basis": "One compressed copy plus 3x expanded allowance. Estimate only. Revalidate cache and monitor actual free space during pull.",
+  "layers_downloaded": false,
+  "registry_metadata_only": true,
+  "download_authorized": false,
+  "dispatch_gate": "Separate maintainer approval and verified completion of all five M11 r01 results are required. Recheck cache, reserves and quota before acquisition."
+}
