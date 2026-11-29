@@ -24,6 +24,13 @@ connection or model invocation.
 [Pause record](../reports/experiment_pause.json) ·
 [M11 recovery preflight](../reports/scikit_v2_m11_recovery02_preflight.json).
 
+## Current maintainer pause
+
+The maintainer paused the benchmark again at 6/60 measured steps. The goal,
+heartbeat and Caveman M11 execution are suspended. Resume only after the
+maintainer explicitly ends this pause in the Codex chat.
+[Pause record](../reports/experiment_pause.json).
+
 ## Deliverables and order
 
 | Stage | State | Acceptance condition |
