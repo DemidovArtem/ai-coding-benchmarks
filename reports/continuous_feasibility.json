@@ -1024,13 +1024,13 @@
       "trial_id": "scikit_v2_baseline_r01",
       "variant": "baseline",
       "repetition": 1,
-      "state": "failed",
-      "completed_steps": 1,
+      "state": "ready_next_step",
+      "completed_steps": 2,
       "total_steps": 6,
       "cohort": "scikit-five-method-v2",
       "active_step": null,
-      "last_step": "scikit_v2_baseline_r01_s02_recovery01",
-      "failure_category": "scikit_step_failure"
+      "last_step": "scikit_v2_baseline_r01_s02_recovery02",
+      "failure_category": null
     },
     {
       "trial_id": "scikit_v2_caveman_r01",
@@ -1350,11 +1350,11 @@
     },
     "scikit_five_method_v2": {
       "title": "Scikit-learn v2: five methods, 2\u00d76",
-      "status": "running",
-      "label": "5/60 collected; M11 recovery queue active",
-      "summary": "The queue resumed after offline source restore checks on the pinned runtime. The original pre-model failures remain in the register. M12.1 acquisition requires both completed M11 and separate approval.",
+      "status": "ready",
+      "label": "6/60 measured steps collected",
+      "summary": "6/60 steps; serial step-first order, isolated cold repetitions. Python Sonar excludes Cython; inspect the cohort common-base grader preflight. Source, native session and Serena memories checkpointed per trajectory.",
       "protocol": "reports/scikit_v2_protocol.md",
-      "completed_steps": 5,
+      "completed_steps": 6,
       "target_steps": 60
     }
   },
@@ -1385,8 +1385,8 @@
     "roadmap": "docs/ROADMAP.md",
     "status": "m11_recovery_running",
     "scikit_target_steps": 60,
-    "scikit_collected_steps": 5,
-    "scikit_remaining_steps": 55,
+    "scikit_collected_steps": 6,
+    "scikit_remaining_steps": 54,
     "ripgrep_new_trials_authorized": false,
     "technical_recovery_only": true,
     "decisions_in": "this Codex chat",
