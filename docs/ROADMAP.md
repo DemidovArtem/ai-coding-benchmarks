@@ -13,13 +13,15 @@ pinned M11 grader: 1,421,510,719 new compressed bytes, as recorded in the
 [M11 budget](../reports/scikit_v2_m11_image_budget.json). Later graders still
 need separate approval.
 
-## User pause — 28 November 2026
+## Resumption after the 28 November pause
 
-All work and the heartbeat automation are paused by the maintainer. Resume only
-after a new message in this Codex chat explicitly refers to this pause and says
-that it has ended. A general request to continue this roadmap does not end the
-pause. Preserve all checkpoints and retained containers.
-[Pause checkpoint](../reports/experiment_pause.json).
+The maintainer explicitly ended the pause and reactivated the existing
+heartbeat. The cohort resumes at 5/60 measured steps. The first baseline M11
+attempt stopped before inference and remains in the register. Its recovery uses
+the original M06 source and session. The Git restore fix was checked against
+all five retained M06 source bundles without invoking a model.
+[Pause record](../reports/experiment_pause.json) ·
+[M11 recovery preflight](../reports/scikit_v2_m11_recovery_preflight.json).
 
 ## Deliverables and order
 

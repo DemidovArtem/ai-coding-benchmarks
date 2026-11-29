@@ -1,6 +1,6 @@
 # Эксперименты: результаты и текущий статус
 
-Обновлено: **2026-11-28 19:13:35**, Europe/Zurich. Это основной живой реестр проекта.
+Обновлено: **2026-11-29 23:16:17**, Europe/Zurich. Это основной живой реестр проекта.
 
 Источник чисел — сохранённые grader/Git/usage/Sonar records. Документ обновляется после запуска, завершения, ошибки или изменения плана. Промежуточный trial не получает вымышленный результат; «—» означает, что данных нет.
 
@@ -27,7 +27,7 @@
 | ECC: ripgrep, six sequential edits | Completed 6/6; one recovered trajectory | Six snapshots and Sonar scans collected. Grader: 2 accepted, 3 rejected, 1 unavailable (known grader dependency). DNS/OAuth/quota/analysis interruptions preserved; same root session and checkpoint hashes verified. n=1; no significance claim. Retained-evidence audit (2026-11-28) verifies measured skill/subagent usage and all six source/native checkpoints; original false installation fields remain unchanged. [Протокол](reports/ecc_protocol.md) |
 | Scikit-learn: baseline / Caveman / Ponytail / Serena / ECC, 2×6 | Исторический пилот остановлен: 3 шага сохранены | Исходный runtime утрачен; три результата и неудачи сохранены отдельно. Разрешена новая когорта v2 с нуля, без продолжения или усреднения старого пилота. [Протокол](docs/ROADMAP.md) |
 | Продолжение цели, Telegram и очистка | Telegram и сохранённое расписание проверены; освобождено ≈2,17 ГБ | Тест Telegram доставлен; новые отправки без ACK сохраняются как неопределённые и не повторяются. После квотной паузы baseline v2 продолжил ту же native session; исходники и закрытый checkpoint проверены. Recovery после reboot ещё не проверен. Три завершённых ECC smoke-контейнера удалены после проверки архивов. [Протокол](reports/storage_cleanup_20261128.md) |
-| Scikit-learn v2: five methods, 2×6 | Paused by user; 5/60 collected | Automation paused. Resume only when the maintainer explicitly states that this pause has ended; a ROADMAP.md continuation request is insufficient. M11 grader verified; first baseline M11 attempt failed before inference at source restore. Attempt/container/checkpoints retained; no recovery underway. [Протокол](reports/scikit_v2_protocol.md) |
+| Scikit-learn v2: five methods, 2×6 | 5/60 collected; M11 recovery verified in preflight | The maintainer ended the pause and the heartbeat is active. All five M06 source bundles restored with exact previous tags in a zero-model check. The failed baseline attempt is retained. The approved M11 grader and common runtime are present. [Протокол](reports/scikit_v2_protocol.md) |
 | Дальнейшее расширение: больший repo / full chain | Не запускалось; отдельное согласование | Сначала определить scope, проверить квоту и бюджет новых образов/диска |
 
 ## Последовательный пилот: план запусков
