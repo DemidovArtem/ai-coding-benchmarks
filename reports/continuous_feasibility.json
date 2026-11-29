@@ -1350,9 +1350,9 @@
     },
     "scikit_five_method_v2": {
       "title": "Scikit-learn v2: five methods, 2\u00d76",
-      "status": "ready",
-      "label": "5/60 collected; M11 recovery verified in preflight",
-      "summary": "The maintainer ended the pause and the heartbeat is active. All five M06 source bundles restored with exact previous tags in a zero-model check. The failed baseline attempt is retained. The approved M11 grader and common runtime are present.",
+      "status": "running",
+      "label": "5/60 collected; baseline M11 recovery launched",
+      "summary": "The serial M11 queue is active. The baseline recovery uses its M06 checkpoint and keeps the pre-model failure separately. No additional steps have finished.",
       "protocol": "reports/scikit_v2_protocol.md",
       "completed_steps": 5,
       "target_steps": 60
@@ -1383,7 +1383,7 @@
   "long_term_goal": {
     "authorized_on": "2026-11-28",
     "roadmap": "docs/ROADMAP.md",
-    "status": "m11_recovery_ready",
+    "status": "m11_recovery_running",
     "scikit_target_steps": 60,
     "scikit_collected_steps": 5,
     "scikit_remaining_steps": 55,
